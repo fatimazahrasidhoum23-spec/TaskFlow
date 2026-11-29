@@ -1,0 +1,23 @@
+<section class="catalogue">
+  <h2>Catalogue</h2>
+  <div class="produits">
+    @for (p of produits(); track p.id) {
+      <app-product-card [produit]="p" (ajoute)="ajouter($event)" />
+    }
+  </div>
+</section>
+
+<aside class="panier">
+  <h2>Panier ({{ panier.nombreArticles() }})</h2>
+
+  @for (ligne of panier.lignes(); track ligne.produit.id) {
+    <p>
+      {{ ligne.produit.nom }} × {{ ligne.quantite }}
+      <button type="button" (click)="panier.retirer(ligne.produit.id)">−</button>
+    </p>
+  } @empty {
+    <p>Votre panier est vide.</p>
+  }
+
+  <p><strong>Total : {{ panier.totalPrix() }} DH</strong></p>
+</aside>

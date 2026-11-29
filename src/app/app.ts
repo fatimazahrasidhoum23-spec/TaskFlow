@@ -1,21 +1,13 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { Home } from './home/home';
-import { About } from './about/about';
-import { TaskList } from './task-list/task-list';
+import { Component, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { Header } from './header/header';
 
 @Component({
   selector: 'app-root',
-  imports: [Home, About, TaskList],
+  imports: [RouterOutlet, Header],
   templateUrl: './app.html',
   styleUrl: './app.css',
-  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class App {
-  private readonly defaultTitle = 'TaskFlow';
-
-  readonly title = signal(this.defaultTitle);
-
-  toggleTitle(): void {
-    this.title.update((current) => (current === this.defaultTitle ? 'Mes tâches' : this.defaultTitle));
-  }
+  protected readonly title = signal('example-01');
 }

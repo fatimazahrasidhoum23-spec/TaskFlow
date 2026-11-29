@@ -1,0 +1,10 @@
+<h1>{{ title }}</h1>
+<button (click)="rename()">Renommer</button>
+<button [disabled]="!canDelete" (click)="delete()">Supprimer</button>
+
+<nav>
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+  <a routerLink="/tasks" routerLinkActive="active">Tâches</a>
+  <a routerLink="/catalogue" routerLinkActive="active">Catalogue</a>
+  <a routerLink="/about" routerLinkActive="active">À propos</a>
+</nav>
