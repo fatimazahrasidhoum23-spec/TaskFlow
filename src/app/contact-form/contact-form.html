@@ -1,0 +1,21 @@
+<h2>Contact</h2>
+
+<form (ngSubmit)="envoyer()">
+  <!-- NOM : composant enfant avec model() (double sens) -->
+  <app-champ-nom [(nom)]="nom" />
+
+  <!-- EMAIL : avec signal (valeur + événement) -->
+  <label>
+    Email
+    <input type="email" name="email" [value]="email()" (input)="onEmailInput($event)" />
+  </label>
+
+  <button type="submit" [disabled]="!formulaireValide()">Envoyer</button>
+</form>
+
+<p>Nom saisi : {{ nom() }}</p>
+<p>Email saisi : {{ email() }}</p>
+
+@if (envoye(); as e) {
+  <p><strong>Envoyé : {{ e.nom }} ({{ e.email }})</strong></p>
+}
